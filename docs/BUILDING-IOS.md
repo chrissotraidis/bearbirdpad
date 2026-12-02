@@ -2,6 +2,24 @@
 
 BearBirdPad builds BanjoRecomp as a native arm64 iPhone/iPad app. The repository never contains or downloads Banjo-Kazooie ROM data. You must supply your own complete NTSC-U 1.0 cartridge dump for the local full-game build and again on first launch.
 
+## Get the source
+
+Players don't need these steps: [PadMint](https://github.com/chrissotraidis/padmint) builds BearBirdPad for them (see [Get BearBirdPad](../README.md#get-bearbirdpad)).
+
+You need:
+
+- an Apple-silicon Mac with Xcode and its command-line tools;
+- [Homebrew](https://brew.sh);
+- an Apple ID configured in Xcode for physical-device signing; and
+- your own legally acquired Banjo-Kazooie NTSC-U 1.0 cartridge dump.
+
+```sh
+git clone https://github.com/chrissotraidis/bearbirdpad.git
+cd bearbirdpad
+```
+
+Before publishing or sharing a build, follow the [release checklist](RELEASE_CHECKLIST.md).
+
 ## Verified toolchain
 
 - macOS on Apple silicon
@@ -116,3 +134,49 @@ scripts/package-audit.sh \
 ```
 
 The full-game Release build remains a local, user-ROM-derived operation. CI must never substitute, download, or publish those inputs.
+
+## Reproducible and game-data safe
+
+```mermaid
+flowchart LR
+    A["BearBirdPad scripts"] --> B["Pinned upstream source"]
+    B --> C["Maintained iOS patches"]
+    D["Your supported ROM"] --> E["Ignored local code generation"]
+    C --> F["Local iOS build"]
+    E --> F
+    F --> G["Audited app or IPA without ROM files"]
+    H["Your supported ROM in Files"] --> I["Private app container"]
+    G --> J["Install"]
+    I --> J
+    J --> K["Gameplay and persistent saves"]
+```
+
+Unlike an emulator, BanjoRecomp uses a supported ROM locally to generate part
+of the build input. `scripts/prepare-generated.sh` writes that material only
+under ignored source/build directories. The package audit rejects original
+ROM files, known ROM digests, generated-source paths, and signing mistakes
+before an app or IPA is accepted.
+
+The compiled program necessarily contains recompiled game code, as upstream
+BanjoRecomp builds do. “ROM-free” here means the repository and packaged app
+do not contain the user's ROM file or the generated-source files; it is not a
+claim about rights in the original game.
+
+## Project map
+
+| Path | Purpose |
+|---|---|
+| [`scripts/build-ios.sh`](../scripts/build-ios.sh) | Complete Simulator or device build |
+| [`scripts/package-ios.sh`](../scripts/package-ios.sh) | Deterministic IPA creation after package audit |
+| [`scripts/check-repo-safety.sh`](../scripts/check-repo-safety.sh) | Fast tracked-asset, history, patch, script, and documentation gate |
+| [`patches/`](../patches/) | BearBirdPad changes replayed onto pinned upstream source |
+| [`ios/`](../ios/) | Native iOS shell, Files integration, lifecycle, and touch overlay |
+| [`docs/BUILDING-IOS.md`](BUILDING-IOS.md) | Full build, signing, installation, and testing guide |
+| [`docs/INSTALL_IPA.md`](INSTALL_IPA.md) | Developer-preview IPA installation and safe updates |
+| [`docs/RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) | Source and IPA publication gates |
+| [`docs/TOUCH-CONTROLS.md`](TOUCH-CONTROLS.md) | Touch layout and editor contract |
+| [`docs/STATUS.md`](STATUS.md) | Current physical-device evidence and open checks |
+| [`ref/`](../ref/) | Ignored local reference area; only its safety README is tracked |
+
+Generated source trees, build directories, artifacts, ROMs, saves, device
+backups, and ROM-derived data are ignored and must never be committed.

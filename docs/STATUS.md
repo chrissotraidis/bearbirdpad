@@ -94,3 +94,27 @@ on the exact tagged artifact. The free unsigned developer preview follows
 BanjoRecomp's public binary model while clearly disclosing RecompFrontend's
 unresolved project-level license; that uncertainty still blocks paid access,
 commercial licensing, and official-store distribution.
+
+## Install status from the developer-preview README
+
+This summary sat in the README until December 2026. The current release and its checks are in the [README](../README.md#current-status) and the [release notes](https://github.com/chrissotraidis/bearbirdpad/releases).
+
+| Option | Status | What to do |
+|---|---|---|
+| Local iPhone or iPad build | **Available now** | Build and sign with your Apple development team using the instructions below. |
+| Simulator | **Available now** | Best for development and UI testing; it is not a substitute for physical-device testing. |
+| App Store / TestFlight | **Not announced** | No listing or public TestFlight currently exists. |
+
+The current development build has been signed, installed, launched, and
+played on:
+
+- a 12.9-inch iPad Pro (6th generation) running iPadOS 26.5.2; and
+- an iPhone 14 running iOS 26.5.2.
+
+On those devices, local ROM loading, native Metal gameplay, touch input,
+settings, device-specific layouts, save transfer, save reload, and in-place
+app updates preserving the Documents container have been exercised. The
+current build is stable in regular playtesting. SDL2 controller ownership now
+reconciles stale handles and stable player slots after disconnect, reconnect,
+and foreground resume; physical Bluetooth, wired, natural-sleep, mapping, and
+two-controller acceptance remain open.
