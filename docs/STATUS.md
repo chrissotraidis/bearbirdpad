@@ -1,5 +1,9 @@
 # BearBirdPad status
 
+## To do: week of 7 December 2026
+
+1. **Releases paused note (Chris decides).** Merge or close [#34](https://github.com/chrissotraidis/bearbirdpad/pull/34), which drops the "releases are paused" note.
+
 Updated 2026-08-18. Current phase: stable physical-device development build
 and free unsigned developer preview.
 
